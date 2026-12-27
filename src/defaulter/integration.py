@@ -76,7 +76,7 @@ def _content(key: str) -> tuple[str, int]:
             f"Exec={exec_line('gui')} %f\n"
             f"Icon={icon}\n"
             "Terminal=false\n"
-            "Categories=Settings;Utility;Qt;\n"
+            "Categories=Settings;DesktopSettings;Qt;\n"
             "Keywords=open with;default;association;mime;file type;extension;\n"
             "StartupNotify=true\n"
             f"StartupWMClass={APP_ID}\n"),
