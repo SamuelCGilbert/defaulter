@@ -1,18 +1,15 @@
-"""GUI entry point.
-
-PLACEHOLDER: a plain, working window so the app is usable end to end. The
-real interface is designed separately (see agent-notes/gui-handoff.md); it
-must keep `run(target: str | None) -> int` as the entry point and talk to the
-system only through `defaulter.api`.
-"""
+"""Qt Widgets entry point. Keep Qt optional for CLI-only installations."""
 
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 
 def run(target: str | None = None) -> int:
     try:
+        from PySide6.QtCore import Qt
+        from PySide6.QtGui import QIcon
         from PySide6.QtWidgets import QApplication
     except ImportError:
         sys.stderr.write(
@@ -30,6 +27,8 @@ def run(target: str | None = None) -> int:
     app.setApplicationDisplayName(APP_NAME)
     app.setApplicationVersion(VERSION)
     app.setDesktopFileName(APP_ID)
+    app.setWindowIcon(QIcon(str(Path(__file__).parents[1] / "data" / f"{APP_ID}.svg")))
     win = MainWindow(target)
+    win.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
     win.show()
     return app.exec()

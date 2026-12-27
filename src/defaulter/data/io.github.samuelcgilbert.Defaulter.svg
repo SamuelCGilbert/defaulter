@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Defaulter</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#36c2fc"/>
+      <stop offset="1" stop-color="#2355c9"/>
+    </linearGradient>
+    <linearGradient id="page" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d8eeff"/>
+    </linearGradient>
+    <linearGradient id="seal" x2=".6" y2="1">
+      <stop stop-color="#38dead"/>
+      <stop offset="1" stop-color="#009a83"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="9" width="116" height="116" rx="27" fill="#153569" opacity=".28"/>
+  <rect x="6" y="6" width="116" height="116" rx="27" fill="url(#tile)"/>
+  <path d="M30 34a8 8 0 0 1 8-8h32l22 22v51a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8Z" fill="#0d328c" opacity=".35"/>
+  <path d="M30 30a8 8 0 0 1 8-8h32l22 22v51a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8Z" fill="url(#page)"/>
+  <path d="M70 22v15a7 7 0 0 0 7 7h15Z" fill="#92ccff"/>
+  <path d="M44 55h31M44 69h15M44 83h9" stroke="#5194da" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="88" cy="86" r="27" fill="#123877" opacity=".22"/>
+  <circle cx="88" cy="83" r="27" fill="url(#seal)"/>
+  <path d="m75 83 9 9 17-19" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

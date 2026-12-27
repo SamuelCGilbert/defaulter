@@ -17,9 +17,9 @@ import subprocess
 from dataclasses import dataclass
 
 from . import apps as _apps
-from . import mimeapps
+from . import filetypes, mimeapps
 from .apps import AppInfo
-from .filetypes import GENERIC, FileType, from_mime, resolve
+from .filetypes import GENERIC, FileType, from_extension, from_mime, resolve
 from .mimeapps import Change
 
 __all__ = [
@@ -29,8 +29,10 @@ __all__ = [
     "FileType",
     "Group",
     "all_apps",
+    "available_types",
     "choices_for",
     "current_default",
+    "from_extension",
     "from_mime",
     "launch",
     "refresh_caches",
@@ -72,6 +74,16 @@ def all_apps(refresh: bool = False) -> dict[str, AppInfo]:
     if _cache is None or refresh:
         _cache = _apps.load_apps()
     return _cache
+
+
+def available_types() -> list[FileType]:
+    """Searchable file types and link handlers, including app-specific schemes."""
+    schemes = {"http", "https", "mailto", "tel", "magnet"}
+    for app in all_apps().values():
+        for name in app.mime_types:
+            if name.startswith(filetypes.SCHEME_PREFIX):
+                schemes.add(name.removeprefix(filetypes.SCHEME_PREFIX))
+    return filetypes.installed_types() + [filetypes.from_scheme(s) for s in sorted(schemes) if s]
 
 
 def reload() -> None:

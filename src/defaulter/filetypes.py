@@ -105,6 +105,11 @@ def from_mime(name: str) -> FileType | None:
     return _from_qt(mt) if mt.isValid() else None
 
 
+def installed_types() -> list[FileType]:
+    """Types known to the desktop's shared MIME database."""
+    return [_from_qt(mt) for mt in db().allMimeTypes()]
+
+
 def from_extension(ext: str) -> FileType:
     ext = ext.lstrip(".").lstrip("*.")
     fake = f"file.{ext}"

@@ -1,10 +1,23 @@
-# Defaulter
+# <img src="src/defaulter/data/io.github.samuelcgilbert.Defaulter.svg" width="36" alt=""> Defaulter
 
 **Choose which app opens each type of file on Linux, from a right-click.**
 
 Right-click any file in Dolphin, GNOME Files or Nemo, pick **Choose Default App…**, choose an app, and from then on every file of that type opens with it. Defaulter also sets link handlers such as your default browser or mail client.
 
 It writes the standard XDG `mimeapps.list`, so the choice applies everywhere: KDE Plasma, GNOME, `xdg-open`, Flatpak portals and every toolkit.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+  <img src="docs/screenshot.png" width="500" alt="Defaulter showing Okular as the current PDF viewer and recommended apps, including Flatpak and Snap choices">
+</picture>
+
+## Using the picker
+
+Start typing an app name, use **↑** and **↓** to move through matches, then press **Enter** to set the default. **Ctrl+Enter** also opens the file. **Esc** closes the picker.
+
+Open Defaulter from the app menu to search for a type such as `.md`, `markdown`, or `text/markdown`, or a link handler such as `web browser` or `mail`. Press **Enter** to choose the type, then search for an app. HTTP and HTTPS are separate entries. **Alt+Left** returns to the type list.
+
+The top-right menu lets you show hidden apps and reset a personal default. **Undo** (**Ctrl+Alt+Z**) restores the most recent backup, even after you reopen Defaulter.
 
 ## Why
 
@@ -16,7 +29,7 @@ Linux desktops do let you change default apps, but the setting is buried. KDE's 
   - **Recommended:** declares this exact type
   - **Also works:** handles a parent type such as `text/plain`, or a wildcard such as `video/*`
   - **Other applications**
-- **Fuzzy search** over app names, descriptions and keywords.
+- **Fuzzy search** over app names, generic names, desktop IDs and keywords.
 - **Safe edits.** Only the lines for the type you change are touched. Comments, ordering and symlinked dotfiles are kept, the file is replaced atomically, and a timestamped backup is taken every time, so **Undo** always works.
 - **Correct by the spec.** It honours desktop-file precedence, `Hidden`, `NoDisplay`, `OnlyShowIn`/`NotShowIn`, `TryExec`, KDE's `InitialPreference`, aliases, removed associations and desktop-specific files such as `kde-mimeapps.list`. Its answers are checked against GLib's `gio mime`.
 - **Flatpak and Snap apps** are included.

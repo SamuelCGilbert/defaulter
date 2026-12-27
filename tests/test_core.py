@@ -247,3 +247,12 @@ def test_integration_install_and_remove(xdg_env, monkeypatch):
     text = dolphin.read_text()
     assert "Exec=" in text and " gui %f" in text and "MimeType=all/allfiles;" in text
     assert integration.remove() and not dolphin.exists()
+
+
+def test_available_types(xdg_env):
+    xdg_env.app(xdg_env.sys_apps, "chat.desktop", "Name=Chat\nExec=chat\nMimeType=x-scheme-handler/chat;")
+    types = {ft.mime: ft for ft in api.available_types()}
+    assert "*.txt" in types["text/plain"].patterns
+    assert api.from_extension("txt").mime == "text/plain"
+    assert types["x-scheme-handler/https"] == api.resolve("https://example.org")
+    assert types["x-scheme-handler/chat"] == api.resolve("chat://room")
