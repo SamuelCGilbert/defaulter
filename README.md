@@ -45,6 +45,8 @@ pipx install --system-site-packages git+https://github.com/SamuelCGilbert/defaul
 defaulter integrate        # add the right-click entries and an app-menu launcher
 ```
 
+On **KDE neon** (or any rolling Qt), fully update the system first (`sudo apt full-upgrade`). Installing the PySide6 package on its own can upgrade only part of Qt and stop Dolphin and KWin from starting.
+
 If your distro has no PySide6 package, use the PyPI wheels instead: `pipx install "defaulter[qt] @ git+https://github.com/SamuelCGilbert/defaulter"`.
 
 `defaulter integrate --status` shows what is installed, and `defaulter integrate --remove` takes it all out again.
